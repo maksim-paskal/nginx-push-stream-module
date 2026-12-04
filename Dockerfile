@@ -3,7 +3,7 @@ FROM alpine:latest
 COPY . /usr/src/nginx/nginx-push-stream-module
 COPY misc/nginx.conf.minimal /tmp
 
-ENV NGINX_VERSION=1.26.3
+ENV NGINX_VERSION=1.30.8
 
 RUN CONFIG="\
   --prefix=/etc/nginx \
@@ -71,7 +71,7 @@ RUN CONFIG="\
 && cd /usr/src \
 && curl -fSL https://nginx.org/download/nginx-$NGINX_VERSION.tar.gz -o /tmp/nginx-$NGINX_VERSION.tar.gz \
 && touch /tmp/checksum.txt \
-&& echo "69ee2b237744036e61d24b836668aad3040dda461fe6f570f1787eab570c75aa  /tmp/nginx-$NGINX_VERSION.tar.gz" >> /tmp/checksum.txt \
+&& echo "f867314ada32e717b949930859656c48a72dc6657aec598db58af2f98a40e1c1  /tmp/nginx-$NGINX_VERSION.tar.gz" >> /tmp/checksum.txt \
 && sha256sum -c /tmp/checksum.txt \
 && tar -xzf /tmp/nginx-$NGINX_VERSION.tar.gz -C /usr/src \
 && cd /usr/src/nginx-$NGINX_VERSION \
