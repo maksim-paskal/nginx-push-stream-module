@@ -8,7 +8,7 @@ replicas: 1
 image:
   registry: docker.io
   repository: paskalmaksim/nginx-push-stream-module
-  tag: "0546900"
+  tag: 96c063c
   pullPolicy: IfNotPresent
 
 fullname: "{{ .Release.Name }}-{{ .Chart.Name }}"
@@ -24,7 +24,7 @@ metrics:
   image:
     registry: docker.io
     repository: paskalmaksim/nginx-push-stream-module-exporter
-    tag: v0.0.3
+    tag: 38c1494
     pullPolicy: IfNotPresent
   command:
   - /app/nginx-push-stream-module-exporter
@@ -43,7 +43,7 @@ leaderElection:
   image:
     registry: docker.io
     repository: paskalmaksim/service-leader-election
-    tag: v0.0.4
+    tag: c393598
     pullPolicy: IfNotPresent
   resources:
     requests:
